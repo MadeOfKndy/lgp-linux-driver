@@ -1,9 +1,8 @@
-# AVerMedia Live Gamer Portable Lite (GL310 / C835)
+# AVerMedia Live Gamer Portable Lite (GL710 / 0875)
 #
 # Grants the locally logged-in user access to the raw USB device so the
 # userspace tools in this repository can talk to it without root.
-SUBSYSTEM=="usb", ENV{DEVTYPE}=="usb_device", ATTR{idVendor}=="07ca", ATTR{idProduct}=="c835", TAG+="uaccess"
-SUBSYSTEM=="usb", ENV{DEVTYPE}=="usb_device", ATTR{idVendor}=="07ca", ATTR{idProduct}=="d835", TAG+="uaccess"
+SUBSYSTEM=="usb", ENV{DEVTYPE}=="usb_device", ATTR{idVendor}=="07ca", ATTR{idProduct}=="0875", TAG+="uaccess"
 
 # The button that the lgplite kernel module reports, for userspace/lgplite-button.py.
-SUBSYSTEM=="input", KERNEL=="event*", ATTRS{name}=="AVerMedia GL310 Button", TAG+="uaccess"
+SUBSYSTEM=="input", KERNEL=="event*", ATTRS{name}=="AVerMedia GL710 Button", TAG+="uaccess"

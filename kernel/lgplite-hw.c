@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-2.0-only
-/* AVerMedia GL310/C835 protocol. See docs/PROTOCOL.md for provenance. */
+/* AVerMedia GL710/0875 protocol. See docs/PROTOCOL.md for provenance. */
 #include <crypto/sha2.h>
 #include <linux/delay.h>
 #include <linux/firmware.h>

@@ -24,7 +24,7 @@ def main():
     interface = interfaces[0].resolve()
     usb = interface.parent
     assert (usb / "idVendor").read_text().strip() == "07ca"
-    assert (usb / "idProduct").read_text().strip() == "c835"
+    assert (usb / "idProduct").read_text().strip() == "0875"
     name = interface.name
     node = next((interface / "video4linux").glob("video*"))
     fd = os.open("/dev/" + node.name, os.O_RDWR | os.O_NONBLOCK)

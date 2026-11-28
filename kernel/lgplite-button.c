@@ -55,7 +55,7 @@ int lgp_button_register(struct lgp *d, struct usb_interface *intf)
 		return -ENOMEM;
 	usb_make_path(d->usb, d->button_phys, sizeof(d->button_phys));
 	strlcat(d->button_phys, "/button", sizeof(d->button_phys));
-	input->name = "AVerMedia GL310 Button";
+	input->name = "AVerMedia GL710 Button";
 	input->phys = d->button_phys;
 	usb_to_input_id(d->usb, &input->id);
 	input->dev.parent = &intf->dev;

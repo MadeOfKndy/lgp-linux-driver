@@ -78,7 +78,7 @@ for kernel in "${other_kernels[@]}"; do
 done
 
 if [[ $load_module == no ]]; then
-    echo 'Installed the GL310 webcam driver for the next load or reboot.'
+    echo 'Installed the GL710 webcam driver for the next load or reboot.'
     exit 0
 fi
 # Reload only this driver, now that the new module is in place.
@@ -91,4 +91,4 @@ signing key must be enrolled first: see "Secure Boot" in the README.'
 if command -v udevadm >/dev/null; then
     udevadm settle
 fi
-echo 'Installed the GL310 webcam driver. Find it with: v4l2-ctl --list-devices'
+echo 'Installed the GL710 webcam driver. Find it with: v4l2-ctl --list-devices'

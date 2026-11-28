@@ -3,7 +3,7 @@
 """Run a command when the Live Gamer Portable Lite button is clicked.
 
 The lgplite kernel module reports the button as a key on the input device
-"AVerMedia GL310 Button". This tool waits for that device and runs a shell
+"AVerMedia GL710 Button". This tool waits for that device and runs a shell
 command for each click; without one it prints the clicks. The light around
 the button answers each click with two fast turns, then returns to its
 previous pattern. The tool keeps running across reconnects.
@@ -20,7 +20,7 @@ import subprocess
 import sys
 import time
 
-DEVICE_NAME = "AVerMedia GL310 Button"
+DEVICE_NAME = "AVerMedia GL710 Button"
 INPUT_EVENT = struct.Struct("llHHi")  # struct input_event
 EV_KEY = 1
 RESCAN_SECONDS = 2

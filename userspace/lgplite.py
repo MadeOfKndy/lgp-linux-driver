@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Userspace driver for the AVerMedia Live Gamer Portable Lite (GL310, 07ca:c835).
+"""Userspace driver for the AVerMedia Live Gamer Portable Lite (GL710, 07ca:0875).
 
 Talks to the device through usbfs with nothing but the Python standard
 library. See docs/PROTOCOL.md for the USB and encoder mailbox protocol.
@@ -24,7 +24,7 @@ import sys
 import time
 
 VID = 0x07CA
-PIDS = (0xC835, 0xD835)
+PIDS = 2165
 
 # usbfs ioctls (linux/usbdevice_fs.h)
 USBDEVFS_CLAIMINTERFACE = 0x8004550F
@@ -205,7 +205,7 @@ def find_device():
                 vid = int(f.read(), 16)
             with open(path + "/idProduct") as f:
                 pid = int(f.read(), 16)
-            if vid != VID or pid not in PIDS:
+            if vid != VID or pid != PIDS:
                 continue
             with open(path + "/busnum") as f:
                 bus = int(f.read())
@@ -214,7 +214,7 @@ def find_device():
         except (OSError, ValueError):
             continue
         return "/dev/bus/usb/%03d/%03d" % (bus, dev)
-    raise DeviceError("no Live Gamer Portable Lite (07ca:c835) found on USB")
+    raise DeviceError("no Live Gamer Portable Lite (07ca:0875) found on USB")
 
 
 class Usb:

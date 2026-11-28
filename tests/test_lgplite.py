@@ -12,7 +12,7 @@ from userspace.lgplite import (
 
 class SignalTests(unittest.TestCase):
     def signal(self, **changes):
-        # Actual MCU response from the connected GL310, 1080p60 / PCM 48 kHz.
+        # Actual MCU response from the connected GL710, 1080p60 / PCM 48 kHz.
         info = decode_signal(0xB7, bytes.fromhex("98 78 80 65 44 38 17"), 3, 2)
         info.update(changes)
         return info
@@ -69,7 +69,7 @@ class StreamTests(unittest.TestCase):
         # Firmware boundaries can split a TS packet, even in the middle of its header.
         expected = self.packets(2000)
         wire = swap_words(expected)
-        rng = random.Random(835)
+        rng = random.Random(875)
         ts = TransportStream()
         out = io.BytesIO()
         offset = 0

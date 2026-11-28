@@ -551,7 +551,7 @@ static int lgp_probe(struct usb_interface *intf, const struct usb_device_id *id)
 		goto put_v4l2;
 	}
 	d->v4l2.ctrl_handler = &d->controls;
-	strscpy(d->video.name, "AVerMedia GL310", sizeof(d->video.name));
+	strscpy(d->video.name, "AVerMedia GL710", sizeof(d->video.name));
 	d->video.v4l2_dev = &d->v4l2;
 	d->video.fops = &lgp_fops;
 	d->video.ioctl_ops = &lgp_ioctl_ops;
@@ -617,7 +617,7 @@ static void lgp_disconnect(struct usb_interface *intf)
 }
 
 static const struct usb_device_id lgp_ids[] = {
-	{ USB_DEVICE(0x07ca, 0xc835) },
+	{ USB_DEVICE(0x07ca, 0x0875) },
 	{ }
 };
 MODULE_DEVICE_TABLE(usb, lgp_ids);
@@ -634,7 +634,7 @@ static struct usb_driver lgp_usb_driver = {
 };
 module_usb_driver(lgp_usb_driver);
 
-MODULE_DESCRIPTION("AVerMedia Live Gamer Portable Lite GL310 native MJPEG webcam, button and light");
+MODULE_DESCRIPTION("AVerMedia Live Gamer Portable Lite GL710 native MJPEG webcam, button and light");
 MODULE_AUTHOR("lgp-lite-linux-driver contributors");
 MODULE_LICENSE("GPL");
 MODULE_VERSION("0.1.0");

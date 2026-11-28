@@ -13,14 +13,14 @@ if [[ -z $device ]]; then
     for name_file in /sys/class/video4linux/video*/name; do
         [[ -r $name_file ]] || continue
         read -r camera_name < "$name_file"
-        if [[ $camera_name == 'AVerMedia GL310' ]]; then
+        if [[ $camera_name == 'AVerMedia GL710' ]]; then
             device=/dev/$(basename -- "$(dirname -- "$name_file")")
             break
         fi
     done
 fi
 if [[ -z $device || ! -c $device ]]; then
-    echo 'GL310 V4L2 node not found. Check USB connection and modprobe lgplite.' >&2
+    echo 'GL710 V4L2 node not found. Check USB connection and modprobe lgplite.' >&2
     exit 1
 fi
 mkdir -p "$project_dir/captures"
